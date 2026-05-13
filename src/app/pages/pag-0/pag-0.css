@@ -1,0 +1,155 @@
+/* CONTENEDOR PRINCIPAL */
+
+.container{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin-top:40px;
+    margin-bottom:120px;
+    font-family:'Poppins', sans-serif;
+    gap:20px;
+    background:#fafafa;
+}
+
+/* TITULO */
+
+.titulo-pagina{
+    font-size:28px;
+    font-weight:700;
+    color:#1e4fa3;
+    margin:0;
+}
+
+/* BUSCADOR */
+
+.buscador{
+    display:flex;
+    justify-content:center;
+}
+
+.buscador input{
+    width:300px;
+    padding:8px 12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    outline:none;
+    font-size:14px;
+}
+
+/* TABLA COMO CARD */
+
+.tabla{
+    width:720px;
+    border-collapse:collapse;
+    background:#fff;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+    border:1px solid #e6e6e6;
+}
+
+/* HEADER TABLA */
+
+.encabezado-tabla{
+    background:#1e4fa3;
+    color:white;
+}
+
+/* TITULO TABLA */
+
+.titulo-tabla{
+    text-align:left;
+    padding:14px;
+    font-size:16px;
+    font-weight:600;
+}
+
+/* CATEGORIAS */
+
+.categorias{
+    background:#f3f6ff;
+}
+
+.categorias .col{
+    color:#1e4fa3;
+}
+
+/* COLUMNAS */
+
+.col{
+    text-align:center;
+    padding:12px;
+    font-weight:600;
+}
+
+/* FILAS */
+
+.fila{
+    background:#fff;
+    transition:background 0.2s ease;
+}
+
+.fila:hover{
+    background:#f5f8ff;
+}
+
+/* CELDAS */
+
+.celda-datos{
+    padding:14px;
+    border-bottom:1px solid #eee;
+    text-align:center;
+}
+
+/* MENSAJE VACÍO */
+
+.sin-resultados{
+    text-align:center;
+    padding:20px;
+    color:#999;
+    font-style:italic;
+}
+
+ 
+/*RESPONSIVE SIN ALTERAR DISEÑO BASE */
+@media (max-width:768px){
+
+    /* evita que el contenido toque los bordes */
+    .container{
+        padding:10px;
+    }
+
+    /* mantiene 720px en desktop y adapta en móvil */
+    .tabla{
+        width:100%;
+        max-width:720px;
+    }
+
+    /* buscador adaptable */
+    .buscador{
+        width:100%;
+    }
+
+    .buscador input{
+        width:100%;
+        max-width:300px;
+    }
+
+    /* título más cómodo en móvil */
+    .titulo-pagina{
+        font-size:24px;
+        text-align:center;
+    }
+
+    /* ajusta padding de celdas */
+    .col,
+    .celda-datos{
+        padding:10px;
+        font-size:14px;
+    }
+
+    /* tabla más compacta */
+    .titulo-tabla{
+        font-size:15px;
+    }
+} 

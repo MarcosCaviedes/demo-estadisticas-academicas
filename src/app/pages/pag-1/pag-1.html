@@ -1,0 +1,129 @@
+<div class="container">
+
+  <!-- ===================== -->
+  <!-- TÍTULO PRINCIPAL -->
+  <!-- ===================== -->
+  <h1 class="titulo-pagina">Estadísticas de Alumnos</h1>
+
+  <!-- ===================== -->
+  <!-- TABLA 1: PERSONAS -->
+  <!-- ===================== -->
+  <div class="tabla">
+
+    <div class="encabezado-tabla">
+      <h2>Estadísticas de Personas</h2>
+      <button class="btn-toggle" (click)="togglePersonas()">
+        {{ mostrarGraficoPersonas ? 'Ocultar Grafico' : 'Mostrar Grafico' }}
+      </button>
+    </div>
+
+    <p><strong>Total alumnos:</strong> {{ totalAlumnos() }}</p>
+    <p><strong>Hombres:</strong> {{ totalHombres() }}</p>
+    <p><strong>Mujeres:</strong> {{ totalMujeres() }}</p>
+    <p><strong>Edad promedio:</strong> {{ promedioEdad() }}</p>
+
+    <div *ngIf="mostrarGraficoPersonas" class="grafico-box genero">
+      <canvas id="graficoGenero"></canvas>
+    </div>
+
+  </div>
+
+  <!-- ===================== -->
+  <!-- TABLA 2: ACADÉMICO -->
+  <!-- ===================== -->
+  <div class="tabla">
+
+    <div class="encabezado-tabla">
+      <h2>Estadísticas Académicas</h2>
+      <button class="btn-toggle" (click)="toggleNotas()">
+        {{ mostrarGraficoNotas ? 'Ocultar Grafico' : 'Mostrar Grafico' }}
+      </button>
+    </div>
+
+    <!-- FILTRO CURSO -->
+    <div class="selector">
+      <div class="combo-box">
+        <label>Filtrar por curso:</label>
+        <select [(ngModel)]="cursoAcademicoSeleccionado" (change)="actualizarGraficoNotas()">
+          <option value="Todos">Todos los cursos</option>
+          <option *ngFor="let c of getCursos()" [value]="c">
+            {{ c }}
+          </option>
+        </select>
+      </div>
+    </div>
+     
+    <div *ngIf="mostrarGraficoNotas" class="grafico-box notas">
+      <canvas id="graficoNotas"></canvas>
+    </div>
+    <p><strong>Prueba:</strong> {{ alumnos[0]?.prueba }}</p>
+    <p><strong>Nota Mínima:</strong> {{ notaMinima() }}</p>
+    <p><strong>Nota Máxima:</strong> {{ notaMaxima() }}</p>
+    <p><strong>Promedio:</strong> {{ promedioNotas() }}</p>
+
+  
+
+  </div>
+ 
+  <!-- TABLA 3: LISTA NIVEL -->
+  
+  <div class="tabla">
+
+    <div class="encabezado-tabla">
+      <h2>Lista de Alumnos por Nivel</h2>
+      <button class="btn-toggle" (click)="toggleLista()">
+        {{ mostrarLista ? 'Ocultar Resultados' : 'Mostrar Resultados' }}
+      </button>
+    </div>
+
+    <div *ngIf="mostrarLista">
+
+      <!-- FILTROS -->
+      <div class="selector">
+
+        <div class="combo-box">
+          <label>Selecciona nivel:</label>
+          <select [(ngModel)]="nivelSeleccionado">
+            <option value="General">Resultados Generales</option>
+            <option *ngFor="let n of niveles" [value]="n.nombre">
+              {{ n.nombre }}
+            </option>
+          </select>
+        </div>
+
+        <div class="combo-box">
+          <label>Selecciona curso:</label>
+          <select [(ngModel)]="cursoSeleccionado">
+            <option value="Todos">Todos los cursos</option>
+            <option *ngFor="let c of getCursos()" [value]="c">
+              {{ c }}
+            </option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- TABLA ENCABEZADO 2 -->
+      <div class="tabla-encabezado2">
+        <span class="col nombre">Nombre</span>
+        <span class="col curso">Curso</span>
+        <span class="col nota">Nota</span>
+      </div>
+
+      <ul class="lista">
+        <li *ngFor="let a of getAlumnosNivelSeleccionado()" class="fila">
+          <span class="col nombre">{{ a.nombre }}</span>
+          <span class="col curso">{{ a.curso }}</span>
+          <span class="col nota">{{ a.calificacion }}</span>
+        </li>
+      </ul>
+
+      <p *ngIf="getAlumnosNivelSeleccionado().length === 0" class="vacio">
+        Sin alumnos en este nivel
+      </p>
+
+    </div>
+
+  </div>
+
+</div> 

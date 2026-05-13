@@ -1,0 +1,93 @@
+/* CONTENEDOR PRINCIPAL */
+
+.container{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin-top:40px;
+    margin-bottom:120px;
+    font-family:'Poppins', sans-serif;
+    gap:20px;
+    background:#fafafa;
+    padding:20px;
+}
+
+/* TITULO PRINCIPAL */
+
+.titulo-pagina{
+    font-size:28px;
+    font-weight:700;
+    color:#1e4fa3;
+    margin:0;
+    text-align:center;
+}
+
+/* TABLA ESTILO CARD */
+
+.Tabla{
+    width:720px; /* 👈 se mantiene el diseño original */
+    border-collapse:collapse;
+    background:#fff;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+    border:1px solid #e6e6e6;
+}
+
+/* TITULO TABLA (HEADER) */
+
+.titulo-tabla{
+    background:#1e4fa3;
+    color:white;
+    text-align:center;
+    padding:14px;
+    font-size:16px;
+    font-weight:600;
+}
+
+/* CONTENIDO INTERNO */
+
+.parrafo-tabla{
+    font-size:14px;
+    line-height:1.6;
+    color:#333;
+    text-align:justify;
+    padding:15px;
+}
+
+/* IMAGEN */
+
+img{
+    display:block;
+    margin:20px auto;
+    max-width:500px;
+    width:100%;
+    border-radius:10px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+ 
+/* RESPONSIVE*/
+@media (max-width:768px){
+
+    /* contenedor evita desbordes */
+    .container{
+        padding:15px;
+    }
+
+    /* la tabla mantiene su tamaño original pero se adapta */
+    .Tabla{
+        width:100%;
+        max-width:720px; /* conserva tu diseño original */
+    }
+
+    /* título más legible en móvil */
+    .titulo-pagina{
+        font-size:24px;
+    }
+
+    /* imagen nunca se sale */
+    img{
+        max-width:100%;
+    }
+}  

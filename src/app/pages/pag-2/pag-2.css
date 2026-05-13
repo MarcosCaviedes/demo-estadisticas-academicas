@@ -1,0 +1,332 @@
+/*CONTENEDOR GENERAL */
+.container{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin-top:40px;
+    margin-bottom:120px;
+    font-family:'Poppins', sans-serif;
+    gap:20px;
+}
+
+/*   TITULO (ANTES titulo) */
+
+.titulo-pagina{
+    color:#1e4fa3;
+    font-size:28px;
+    font-weight:700;
+}
+
+/*   TABLA (ANTES card) */
+
+.tabla{
+    width:720px;
+    background:#fff;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+    border:1px solid #e6e6e6;
+}
+
+/*   ENCABEZADO TABLA (ANTES card-header) */
+
+.encabezado-tabla{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#1e4fa3;
+    color:white;
+    padding:14px;
+}
+
+.encabezado-tabla h2{
+    margin:0;
+    font-size:16px;
+}
+
+/*   BOTÓN VOLVER */
+
+.btn-volver{
+    margin-bottom:10px;
+    padding:6px 10px;
+    border:none;
+    border-radius:6px;
+    background:#1e4fa3;
+    color:white;
+    cursor:pointer;
+    font-size:13px;
+    transition:0.2s;
+}
+
+.btn-volver:hover{
+    background:#163a7a;
+}
+
+/*   BUSCADOR */
+
+.buscador{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    padding:20px;
+}
+
+/*   INPUT */
+
+.buscador input{
+    flex:1;
+    min-width:220px;
+    padding:10px 12px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    font-size:14px;
+    transition:all 0.2s ease;
+}
+
+.buscador input:focus{
+    outline:none;
+    border-color:#1e4fa3;
+    box-shadow:0 0 0 2px rgba(30,79,163,0.1);
+}
+
+/*   SELECT + BOTÓN */
+
+.seleccionar-curso{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.buscador select{
+    min-width:160px;
+    padding:10px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    font-size:14px;
+    cursor:pointer;
+    transition:all 0.2s ease;
+}
+
+.buscador select:focus{
+    outline:none;
+    border-color:#1e4fa3;
+    box-shadow:0 0 0 2px rgba(30,79,163,0.1);
+}
+
+/* BOTÓN LIMPIAR */
+
+.btn-clear{
+    padding:8px 10px;
+    border:none;
+    border-radius:6px;
+    background:#f44336;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:all 0.2s ease;
+}
+
+.btn-clear:hover{
+    background:#d32f2f;
+    transform:scale(1.05);
+}
+
+/* CONTADOR */
+
+.contador{
+    padding:0 15px;
+    font-size:13px;
+    color:#666;
+}
+
+/* LISTA */
+
+.lista-alumnos{
+    list-style:none;
+    margin:0;
+    padding:15px;
+}
+
+.lista-alumnos li{
+    padding:12px;
+    border-bottom:1px solid #eee;
+    border-radius:6px;
+    transition:all 0.2s ease;
+    cursor:pointer;
+}
+
+.lista-alumnos li:hover{
+    background:#f5f8ff;
+}
+
+.info{
+    display:block;
+    font-size:13px;
+    color:#666;
+}
+
+/* ITEM */
+
+.item{
+    cursor:pointer;
+    transition:all 0.2s ease-in-out;
+}
+
+.item:hover{
+    background:#eaf1ff;
+}
+
+.item:active{
+    transform:scale(0.98);
+}
+
+.item.activo{
+    background:#dbe8ff;
+    border-left:4px solid #1e4fa3;
+}
+
+/* VACÍO */
+
+.vacio{
+    padding:15px;
+    color:#999;
+    font-style:italic;
+}
+
+/* RESULTADO */
+
+.resultado{
+    margin:15px;
+    padding:18px;
+    border-radius:10px;
+    background:#f9fbff;
+    border:1px solid #e0e0e0;
+    box-shadow:0 4px 12px rgba(0,0,0,0.05);
+    animation:fadeIn 0.3s ease;
+}
+
+.resultado h3{
+    margin:0 0 10px 0;
+    color:#1e4fa3;
+}
+
+.resultado p{
+    margin:6px 0;
+    font-size:14px;
+}
+
+.resultado p strong{
+    color:#1e4fa3;
+}
+
+/* BARRA PROGRESO */
+
+.barra{
+    width:100%;
+    height:10px;
+    background:#e0e0e0;
+    border-radius:6px;
+    margin:8px 0 12px;
+    overflow:hidden;
+}
+
+.progreso{
+    height:100%;
+    background:#4caf50;
+    transition:all 0.4s ease;
+}
+
+/* BADGE */
+
+.badge{
+    padding:4px 8px;
+    border-radius:6px;
+    font-size:12px;
+    font-weight:600;
+    margin-left:5px;
+}
+
+.insuficiente{ background:#fdecea; color:#f44336; }
+.bajo{ background:#fff3e0; color:#ff9800; }
+.medio{ background:#fff8e1; color:#ffc107; }
+.destacado{ background:#e8f5e9; color:#4caf50; }
+.logrado{ background:#e3f2fd; color:#1e4fa3; }
+
+.aprobado{
+    color:#4caf50;
+    font-weight:600;
+}
+
+.reprobado{
+    color:#f44336;
+    font-weight:600;
+}
+
+/* ANIMACIÓN */
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+ 
+/*RESPONSIVE*/
+@media (max-width:768px){
+
+    /* evita overflow horizontal */
+    .container{
+        padding:10px;
+    }
+
+    /* tabla sigue siendo 720px pero se adapta visualmente */
+    .tabla{
+        width:100%;
+        max-width:720px;
+    }
+
+    /* título más compacto */
+    .titulo-pagina{
+        font-size:24px;
+        text-align:center;
+    }
+
+    /* buscador en columna */
+    .buscador{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    /* input ocupa todo */
+    .buscador input{
+        width:100%;
+        min-width:auto;
+    }
+
+    /* select ocupa todo */
+    .buscador select{
+        width:100%;
+    }
+
+    /* curso selector ocupa fila completa */
+    .seleccionar-curso{
+        width:100%;
+        justify-content:space-between;
+    }
+
+    /* botón no se deforma */
+    .btn-clear{
+        width:100%;
+    }
+
+    /* lista más cómoda en móvil */
+    .lista-alumnos li{
+        font-size:14px;
+    }
+} 

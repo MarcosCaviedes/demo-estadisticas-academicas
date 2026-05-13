@@ -1,0 +1,267 @@
+.container{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin-top:40px;
+    margin-bottom:120px;
+    font-family:'Poppins', sans-serif;
+    gap:20px;
+    background:#fafafa;
+}
+
+/* TITULO */
+
+.titulo-pagina{
+    color:#1e4fa3;
+    font-size:28px;
+    font-weight:700;
+}
+
+/* TABLA */
+
+.tabla{
+    width:720px;
+    background:#fff;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+    border:1px solid #e6e6e6;
+}
+
+/* ENCABEZADO */
+
+.encabezado-tabla{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#1e4fa3;
+    color:white;
+    padding:14px;
+}
+
+.encabezado-tabla h2{
+    margin:0;
+    font-size:16px;
+}
+
+/* BOTÓN */
+
+.btn-toggle{
+    background:white;
+    color:#1e4fa3;
+    border:none;
+    padding:6px 12px;
+    border-radius:20px;
+    cursor:pointer;
+    font-size:13px;
+    font-weight:600;
+    transition:all 0.2s ease;
+}
+
+.btn-toggle:hover{
+    background:#e3e8f5;
+}
+
+/* TEXTOS */
+
+.tabla p{
+    margin:0;
+    padding:15px;
+    background:#f3f4f6;
+    border-bottom:1px solid #e0e0e0;
+}
+
+.tabla p strong{
+    color:#1e4fa3;
+}
+
+/* GRÁFICOS */
+
+.grafico-box{
+    width:100%;
+    margin:20px auto;
+}
+
+.grafico-box.genero{
+    max-width:300px;
+    height:300px;
+}
+
+.grafico-box.notas{
+    max-width:600px;
+    height:300px;
+}
+
+.grafico-box canvas{
+    width:100% !important;
+    height:100% !important;
+    display:block;
+}
+
+/* SELECTOR */
+
+.selector{
+    display:flex;
+    flex-direction:row;
+    justify-content:flex-start;
+    align-items:flex-end;
+    gap:30px;
+    padding:20px 20px 20px 30px;
+    flex-wrap:wrap;
+}
+
+/* COMBO */
+
+.combo-box{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.combo-box label{
+    font-weight:600;
+    color:#1e4fa3;
+}
+
+.combo-box select{
+    padding:8px 10px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    font-size:14px;
+    width:200px;
+    transition:all 0.2s ease;
+    background:white;
+}
+
+.combo-box select:focus{
+    outline:none;
+    border-color:#1e4fa3;
+    box-shadow:0 0 0 2px rgba(30,79,163,0.1);
+}
+
+/* LISTA GRID */
+
+.lista{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+/* HEADER GRID */
+
+.tabla-encabezado2{
+    display:grid;
+    grid-template-columns: 2fr 1fr 80px;
+    padding:12px 15px;
+    font-weight:bold;
+    border-bottom:2px solid #1e4fa3;
+    background:#f3f6ff;
+}
+
+/* FILAS */
+
+.fila{
+    display:grid;
+    grid-template-columns: 2fr 1fr 80px;
+    align-items:center;
+    padding:12px 15px;
+    border-bottom:1px solid #eee;
+    transition:background 0.2s ease;
+}
+
+.fila:hover{
+    background:#f5f8ff;
+}
+
+.col.nombre{
+    font-weight:600;
+    color:#1e4fa3;
+}
+
+.col.curso{
+    text-align:center;
+    color:#555;
+}
+
+.col.nota{
+    text-align:right;
+    font-weight:bold;
+}
+
+/* VACÍO */
+
+.vacio{
+    padding:15px;
+    color:#999;
+    font-style:italic;
+}
+
+/* DOT */
+
+.dot{
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    display:inline-block;
+}
+
+.rojo{ background:#f44336; }
+.naranja{ background:#ff9800; }
+.amarillo{ background:#ffc107; }
+.verde{ background:#4caf50; }
+.azul{ background:#1e4fa3; }
+
+ 
+/*RESPONSIVE (SIN CAMBIAR TAMAÑOS BASE) */
+ 
+
+@media (max-width:768px){
+
+    /* evita overflow */
+    .container{
+        padding:10px;
+    }
+
+    /* tabla mantiene 720px pero se adapta */
+    .tabla{
+        width:100%;
+        max-width:720px;
+    }
+
+    /* título más compacto */
+    .titulo-pagina{
+        font-size:24px;
+        text-align:center;
+    }
+
+    /* selector pasa a columna */
+    .selector{
+        flex-direction:column;
+        align-items:stretch;
+        padding:15px;
+        gap:15px;
+    }
+
+    /* combo ocupa todo */
+    .combo-box select{
+        width:100%;
+    }
+
+    /* GRID se adapta en móvil */
+    .tabla-encabezado2,
+    .fila{
+        grid-template-columns: 1fr 1fr 60px;
+        font-size:14px;
+    }
+
+    /* gráficos se ajustan */
+    .grafico-box.notas{
+        max-width:100%;
+        height:260px;
+    }
+
+    .grafico-box.genero{
+        max-width:100%;
+        height:260px;
+    }
+} 

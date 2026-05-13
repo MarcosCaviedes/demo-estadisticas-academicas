@@ -1,0 +1,30 @@
+footer{
+    background:#0d47a1;
+    color:white;
+    padding:20px;
+    text-align:center;
+    font-family:'Poppins', sans-serif;
+}
+
+footer p{
+    margin-top:auto;
+    margin:5px 0;
+    font-size:14px;
+}
+
+ 
+/*RESPONSIVE SIN CAMBIAR DISEÑO BASE */
+ 
+
+@media (max-width:768px){
+
+    footer{
+        width:100%;
+        padding:20px;
+    }
+
+    footer p{
+        font-size:14px;
+        line-height:1.5;
+    }
+} 

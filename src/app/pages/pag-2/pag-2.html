@@ -1,0 +1,128 @@
+<div class="container">
+
+   
+  <!-- TÍTULO -->
+   
+  <h1 class="titulo-pagina">Buscador de Resultados</h1>
+
+   
+  <!-- CARD PRINCIPAL -->
+ 
+  <div class="tabla">
+
+    <!-- HEADER -->
+    <div class="encabezado-tabla">
+      <h2>Resultados de Los Alumnos</h2>
+    </div>
+
+    
+    <!-- FILTROS --> 
+    <div class="buscador">
+
+      <!-- INPUT BUSQUEDA -->
+      <input 
+        type="text" 
+        placeholder="Buscar por nombre o RUT..."
+        [(ngModel)]="busqueda"
+      />
+
+      <!-- SELECT + LIMPIAR -->
+      <div class="seleccionar-curso">
+        <select [(ngModel)]="cursoSeleccionado">
+
+          <option value="Limpiar">Seleccionar curso</option>
+          <option value="Todos">Todos los cursos</option>
+
+          <option *ngFor="let c of getCursos().slice(1)" [value]="c">
+            {{ c }}
+          </option>
+
+        </select> 
+
+        <button class="btn-clear" (click)="limpiarFiltros()" title="Limpiar">
+          ✖
+        </button>
+      </div>
+
+    </div>
+ 
+    <!-- LISTA DE RESULTADOS -->
+    
+    <ng-container *ngIf="!alumnoSeleccionado">
+
+      <!-- CONTADOR -->
+      <p class="contador">
+        {{ getAlumnosFiltrados().length }} resultado(s)
+      </p>
+
+      <!-- LISTA -->
+      <ul class="lista-alumnos">
+        <li 
+          *ngFor="let a of getAlumnosFiltrados()"
+          (click)="seleccionarAlumno(a)"
+          class="item"
+        >
+          <strong>{{ a.nombre }}</strong> 
+          <span class="info">
+            {{ a.rut }} • {{ a.curso }} • Nota: {{ a.calificacion }}
+          </span>
+        </li>
+      </ul>
+
+      <!-- SIN RESULTADOS -->
+      <p *ngIf="getAlumnosFiltrados().length === 0" class="vacio">
+        No se encontraron alumnos
+      </p>
+
+    </ng-container>
+ 
+    <!-- DETALLE ALUMNO -->
+   
+    <div *ngIf="alumnoSeleccionado" class="resultado">
+
+      <button class="btn-volver" (click)="alumnoSeleccionado = null">
+        ← Volver
+      </button>
+
+      <h3>{{ alumnoSeleccionado.nombre }}</h3>
+
+      <p><strong>Curso:</strong> {{ alumnoSeleccionado.curso }}</p>
+      <p><strong>Nota:</strong> {{ alumnoSeleccionado.calificacion }}</p>
+
+      <p>
+        <strong>Rendimiento:</strong> 
+        {{ calcularPorcentaje(alumnoSeleccionado.calificacion) }}%
+      </p>
+
+      <!-- BARRA -->
+      <div class="barra">
+        <div 
+          class="progreso"
+          [style.width.%]="calcularPorcentaje(alumnoSeleccionado.calificacion)">
+        </div>
+      </div>
+
+      <!-- NIVEL -->
+      <p>
+        <strong>Nivel:</strong> 
+        <span class="badge"
+          [ngClass]="obtenerNivel(alumnoSeleccionado.calificacion).toLowerCase()">
+          {{ obtenerNivel(alumnoSeleccionado.calificacion) }}
+        </span>
+      </p>
+
+      <!-- ESTADO -->
+      <p 
+        [ngClass]="{
+          'aprobado': estaAprobado(alumnoSeleccionado.calificacion),
+          'reprobado': !estaAprobado(alumnoSeleccionado.calificacion)
+        }"
+      >
+        {{ estaAprobado(alumnoSeleccionado.calificacion) ? '✅ Aprobado' : '❌ Reprobado' }}
+      </p>
+
+    </div>
+
+  </div>
+
+</div> 
